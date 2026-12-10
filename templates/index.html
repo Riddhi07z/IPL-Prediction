@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏏 IPL Winning Team Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-orb orb-3"></div>
+    <div class="cricket-field"></div><div class="dot-field" id="dotField"></div>
+  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="trophy-icon" aria-hidden="true">🏆</span>
+      <div class="header-text">
+        <h1 class="site-title">IPL Winning Team Predictor</h1>
+        <p class="site-subtitle">Predict match outcomes using Machine Learning</p>
+      </div>
+      <span class="cricket-icon" aria-hidden="true">🏏</span>
+    </div>
+  </header>
+  <main class="main-wrap">
+    <section class="form-section" id="formSection">
+      <div class="glass-card" id="matchCard">
+        <div class="card-label">Match Setup</div>
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="batting_team"><span class="label-icon">🏏</span> Batting Team</label>
+            <div class="select-wrap"><select id="batting_team" name="batting_team" required><option value="" disabled selected>Select team…</option>{% for team in teams %}<option value="{{ team }}">{{ team }}</option>{% endfor %}</select><span class="select-arrow">▾</span></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="bowling_team"><span class="label-icon">🎯</span> Bowling Team</label>
+            <div class="select-wrap"><select id="bowling_team" name="bowling_team" required><option value="" disabled selected>Select team…</option>{% for team in teams %}<option value="{{ team }}">{{ team }}</option>{% endfor %}</select><span class="select-arrow">▾</span></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="city"><span class="label-icon">📍</span> Host City</label>
+            <div class="select-wrap"><select id="city" name="city" required><option value="" disabled selected>Select city…</option>{% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}</select><span class="select-arrow">▾</span></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="target"><span class="label-icon">🎯</span> Target Score</label>
+            <input type="number" id="target" name="target" placeholder="e.g. 185" min="1" max="400" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="current_score"><span class="label-icon">📊</span> Current Score</label>
+            <input type="number" id="current_score" name="current_score" placeholder="e.g. 112" min="0" max="400" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="overs_completed"><span class="label-icon">⏱️</span> Overs Completed</label>
+            <input type="number" id="overs_completed" name="overs_completed" placeholder="e.g. 13.2" min="0" max="20" step="0.1" required />
+            <small class="field-hint">Use cricket notation: 13.2 = 13 overs and 2 balls.</small>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="wickets_fallen"><span class="label-icon">🔴</span> Wickets Fallen</label>
+            <input type="number" id="wickets_fallen" name="wickets_fallen" placeholder="e.g. 4" min="0" max="10" required />
+          </div>
+        </div>
+        <div class="derived-stats" id="derivedStats">
+          <div class="derived-label">Auto-Calculated Stats</div>
+          <div class="derived-grid">
+            <div class="derived-item"><span class="derived-icon">🏃</span><span class="derived-name">Runs Left</span><span class="derived-val" id="d_runs_left">—</span></div>
+            <div class="derived-item"><span class="derived-icon">⚾</span><span class="derived-name">Balls Left</span><span class="derived-val" id="d_balls_left">—</span></div>
+            <div class="derived-item"><span class="derived-icon">📈</span><span class="derived-name">Current RR</span><span class="derived-val" id="d_crr">—</span></div>
+            <div class="derived-item"><span class="derived-icon">⚡</span><span class="derived-name">Req. RR</span><span class="derived-val" id="d_rrr">—</span></div>
+          </div>
+        </div>
+        <button class="predict-btn" id="predictBtn" type="button"><span class="btn-content"><span class="btn-icon">🔮</span><span class="btn-text">Predict Winner</span></span><span class="btn-shimmer" aria-hidden="true"></span></button>
+        <div class="error-msg" id="errorMsg" role="alert"></div>
+      </div>
+    </section>
+    <section class="result-section hidden" id="resultSection">
+      <div class="glass-card winner-card" id="winnerCard">
+        <div class="winner-header"><div class="winner-crown">🏆</div><div class="winner-label">Predicted Winner</div><div class="winner-name" id="winnerName">—</div></div>
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 200 200" aria-hidden="true"><circle class="gauge-bg" cx="100" cy="100" r="80" /><circle class="gauge-track" cx="100" cy="100" r="80" id="gaugeTrack" /></svg>
+          <div class="gauge-center"><span class="gauge-pct" id="gaugePct">0%</span><span class="gauge-sub">win probability</span></div>
+        </div>
+      </div>
+      <div class="matchup-row">
+        <div class="team-card batting-team-card glass-card" id="battingCard"><div class="team-role">🏏 Batting</div><div class="team-name" id="battingTeamName">—</div><div class="prob-bar-wrap"><div class="prob-bar" id="battingBar"><div class="prob-fill batting-fill" id="battingFill"></div></div><div class="prob-pct" id="battingPct">—</div></div></div>
+        <div class="vs-badge">VS</div>
+        <div class="team-card bowling-team-card glass-card" id="bowlingCard"><div class="team-role">🎯 Bowling</div><div class="team-name" id="bowlingTeamName">—</div><div class="prob-bar-wrap"><div class="prob-bar" id="bowlingBar"><div class="prob-fill bowling-fill" id="bowlingFill"></div></div><div class="prob-pct" id="bowlingPct">—</div></div></div>
+      </div>
+      <div class="snapshot-card glass-card" id="snapshotCard">
+        <div class="card-label">Match Snapshot</div>
+        <div class="snapshot-grid">
+          <div class="snapshot-item"><span class="snapshot-icon">🏃</span><span class="snapshot-key">Runs Left</span><span class="snapshot-val" id="s_runs_left">—</span></div>
+          <div class="snapshot-item"><span class="snapshot-icon">⚾</span><span class="snapshot-key">Balls Left</span><span class="snapshot-val" id="s_balls_left">—</span></div>
+          <div class="snapshot-item"><span class="snapshot-icon">📈</span><span class="snapshot-key">Current RR</span><span class="snapshot-val" id="s_crr">—</span></div>
+          <div class="snapshot-item"><span class="snapshot-icon">⚡</span><span class="snapshot-key">Req. RR</span><span class="snapshot-val" id="s_rrr">—</span></div>
+        </div>
+      </div>
+      <button class="predict-again-btn" id="predictAgainBtn" type="button">↩ Predict Another Match</button>
+    </section>
+  </main>
+  <div class="loading-overlay hidden" id="loadingOverlay" aria-live="polite">
+    <div class="loading-card"><div class="spinner"><div class="spinner-ring"></div><span class="spinner-ball">🏏</span></div><p class="loading-text">Crunching the numbers…</p><p class="loading-sub">Our ML model is analysing the match</p></div>
+  </div>
+  <footer class="site-footer">Built with scikit-learn · Flask · Pure CSS &amp; JS</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
