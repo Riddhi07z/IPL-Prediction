@@ -6,19 +6,27 @@ A Flask web application that estimates batting and bowling win probabilities dur
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Riddhi07z/IPL-Prediction)
 
-The source bundle is stored in `IPL_Winning_Team_Predictor_Render_Ready.zip`. The Render build configuration extracts the bundle and installs its pinned Python dependencies.
-
-After deploying, Render will provide the public website URL.
+After deployment, Render provides the public website URL.
 
 ## Project features
 - Batting team and bowling team selection
 - Host city, target, current score and wickets
-- Cricket-notation overs input (for example, `13.2` means 13 overs and 2 balls)
+- Overs entered in cricket notation (for example, `13.2` means 13 overs and 2 balls)
 - Batting and bowling win probability estimates
 - Runs left, balls left, current run rate and required run rate
 
-## Stack
+## Run locally
+
+```bash
+python -m venv .venv
+.venv\\Scripts\\activate
+pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`.
+
+## Technology
 Python · Flask · pandas · NumPy · scikit-learn · HTML · CSS · JavaScript · Gunicorn
 
-## Notes
-This is an educational model estimate, not an official match prediction. The pre-trained model is loaded from `pipe.pkl` inside the source bundle. The pinned scikit-learn version is kept consistent with the model's saved format.
+> The output is a model estimate for demonstration and educational purposes, not an official match prediction.
