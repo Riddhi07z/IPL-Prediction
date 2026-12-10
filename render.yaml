@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: ipl-winning-team-predictor
+    runtime: python
+    plan: free
+    buildCommand: unzip -o IPL_Winning_Team_Predictor_Render_Ready.zip -d . && pip install -r ipl_render_ready/requirements.txt
+    startCommand: gunicorn --chdir ipl_render_ready --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
