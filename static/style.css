@@ -1,0 +1,87 @@
+:root {
+  --bg:#07070f; --surface:rgba(255,255,255,.055); --border:rgba(255,255,255,.12);
+  --text:#f1f5f9; --muted:#94a3b8; --purple:#8b5cf6; --blue:#2563eb; --gold:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.2;animation:float 16s ease-in-out infinite alternate}
+.orb-1{width:60vw;height:60vw;top:-20%;left:-15%;background:var(--purple)}
+.orb-2{width:50vw;height:50vw;bottom:-15%;right:-10%;background:var(--blue);animation-delay:-5s}
+.orb-3{width:30vw;height:30vw;top:35%;left:45%;background:var(--gold);opacity:.08;animation-delay:-8s}
+.cricket-field{position:absolute;width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #ffffff0a;border-radius:50%;box-shadow:0 0 0 40px #ffffff05,0 0 0 90px #ffffff03}
+.dot-field{position:absolute;inset:0}
+@keyframes float{to{transform:translate(4%,4%) scale(1.08)}}
+.site-header{position:relative;z-index:2;text-align:center;padding:38px 18px 22px}
+.header-inner{display:flex;align-items:center;justify-content:center;gap:18px}
+.trophy-icon,.cricket-icon{font-size:2.3rem;filter:drop-shadow(0 0 12px #fbbf2477)}
+.site-title{font-family:Orbitron,Arial,sans-serif;font-size:clamp(1.2rem,4vw,2.35rem);font-weight:900;line-height:1.2;background:linear-gradient(120deg,#fcd34d,#a78bfa,#60a5fa);background-clip:text;color:transparent}
+.site-subtitle{font-size:.92rem;color:var(--muted);margin-top:6px}
+.main-wrap{position:relative;z-index:2;max-width:860px;margin:auto;padding:12px 22px 60px}
+.glass-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(16px);padding:26px;margin-bottom:22px;box-shadow:0 20px 60px #0004}
+.card-label{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd;margin-bottom:22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+.field-group{display:flex;flex-direction:column;gap:7px}
+.field-label{color:#cbd5e1;font-weight:650;font-size:.9rem}
+.label-icon{margin-right:5px}
+.select-wrap{position:relative}
+select,input[type=number]{width:100%;height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:#141329;color:var(--text);outline:none;font:500 .95rem Rajdhani,Arial,sans-serif}
+select:focus,input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf633}
+select option{background:#141329;color:white}
+.select-arrow{position:absolute;right:14px;top:11px;color:#c4b5fd;pointer-events:none}
+.field-hint{font-size:.75rem;color:#94a3b8}
+.derived-stats{margin-top:25px;padding-top:22px;border-top:1px solid var(--border)}
+.derived-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:#60a5fa;font-weight:800;margin-bottom:12px}
+.derived-grid,.snapshot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.derived-item,.snapshot-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:13px 8px;background:#ffffff08;border:1px solid var(--border);border-radius:12px}
+.derived-icon,.snapshot-icon{font-size:1.1rem}
+.derived-name,.snapshot-key{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.derived-val,.snapshot-val{font:700 1.08rem Orbitron,Arial,sans-serif;color:var(--gold)}
+.updated{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.12);color:#fff}}
+.predict-btn,.predict-again-btn{width:100%;margin-top:24px;padding:15px 20px;border:0;border-radius:12px;background:linear-gradient(120deg,#7c3aed,#2563eb);color:#fff;font:700 1rem Orbitron,Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:.2s;box-shadow:0 8px 25px #5b21b655}
+.predict-btn:hover,.predict-again-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #5b21b677}
+.predict-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn-content{display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-icon{font-size:1.2rem}
+.btn-shimmer{display:none}
+.error-msg{display:none;margin-top:14px;padding:12px 15px;border-radius:10px;background:#ef444422;border:1px solid #ef444466;color:#fecaca;font-size:.9rem}
+.error-msg.visible{display:block}
+.hidden{display:none!important}
+.result-section{animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.winner-card{text-align:center;border-color:#fbbf2444}
+.winner-crown{font-size:2.7rem}
+.winner-label{color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;font-weight:800;margin:8px 0}
+.winner-name{font:900 clamp(1.25rem,4vw,2rem) Orbitron,Arial,sans-serif;color:#fcd34d}
+.gauge-wrap{position:relative;width:180px;height:180px;margin:24px auto 0}
+.gauge-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge-bg,.gauge-track{fill:none;stroke-width:12}
+.gauge-bg{stroke:#ffffff16}
+.gauge-track{stroke:url(#gaugeGrad);stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:502.65;transition:stroke-dashoffset 1s ease}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-pct{font:900 2rem Orbitron,Arial,sans-serif;color:var(--gold)}
+.gauge-sub{font-size:.68rem;text-transform:uppercase;color:var(--muted)}
+.matchup-row{display:flex;align-items:stretch;gap:14px}
+.team-card{flex:1;text-align:center}
+.team-role{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}
+.team-name{font:700 1.05rem Rajdhani,Arial,sans-serif;min-height:42px;display:grid;place-items:center;margin:12px 0}
+.vs-badge{align-self:center;color:#64748b;font:900 .9rem Orbitron,Arial,sans-serif}
+.prob-bar{height:9px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.prob-fill{height:100%;width:0;border-radius:99px;transition:width .9s ease}
+.batting-fill{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bowling-fill{background:linear-gradient(90deg,#b91c1c,#f87171)}
+.prob-pct{font:800 1.15rem Orbitron,Arial,sans-serif;margin-top:10px}
+.snapshot-card{margin-top:20px}
+.predict-again-btn{background:transparent;border:1px solid #a78bfa88;color:#ddd6fe;box-shadow:none;font-family:Rajdhani,Arial,sans-serif}
+.loading-overlay{position:fixed;inset:0;z-index:100;background:#07070fcc;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.loading-card{text-align:center;background:#17132c;border:1px solid #8b5cf655;border-radius:22px;padding:35px}
+.spinner{width:64px;height:64px;margin:0 auto 18px;position:relative}
+.spinner-ring{position:absolute;inset:0;border:3px solid #ffffff18;border-top-color:#a78bfa;border-right-color:#fbbf24;border-radius:50%;animation:spin 1s linear infinite}
+.spinner-ball{position:absolute;inset:0;display:grid;place-items:center;font-size:1.7rem}
+.loading-text{font-weight:800}.loading-sub{font-size:.85rem;color:var(--muted);margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.site-footer{position:relative;z-index:2;text-align:center;color:#64748b;padding:22px;font-size:.8rem;letter-spacing:.06em}
+@media(max-width:620px){.header-inner{gap:10px}.trophy-icon,.cricket-icon{font-size:1.6rem}.main-wrap{padding:8px 13px 42px}.glass-card{padding:18px}.form-grid{grid-template-columns:1fr}.derived-grid,.snapshot-grid{grid-template-columns:repeat(2,1fr)}.matchup-row{flex-direction:column}.vs-badge{padding:0}.team-name{min-height:0}.gauge-wrap{width:155px;height:155px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
